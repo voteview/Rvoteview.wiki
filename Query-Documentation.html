@@ -118,8 +118,30 @@ $(document).ready(function () {
 </div>
 
 
-<p>Please see <a href="Query-Documentation.md">here for the documentation</a> for the syntax used for queries in the <code>Rvoteview::voteview_search</code> and online on the <a href="http://voteview.polisci.ucla.edu">VoteView website.</a></p>
-<p>You can always install the latest version of the <code>R</code> package using: <code>R devtools::install_github(&quot;JeffreyBLewis/Rvoteview&quot;)</code></p>
+<p>This documentation details the syntax and options available for querying the VoteView database either from the <code>R</code> package <code>Rvoteview</code> or from the <a href="http://voteview.polisci.ucla.edu">VoteView website</a>.</p>
+<div id="general-syntax" class="section level1">
+<h1>General Syntax</h1>
+<p>Queries generally take the following form:</p>
+<p><code>fieldname:fieldquery</code></p>
+<p>For example, if we wanted to search an index of all of the text fields, we could use:</p>
+<p><code>alltext:iraq war</code></p>
+<p>Everything following a field name and a colon will be passed as an argument for that field until a new field name (defined as text followed by a colon) is found). For example,</p>
+<p><code>alltext:iraq war session:110</code></p>
+<p>will search for all bills that have iraq and war and the full text index and are in the 110th session of Congress.</p>
+<p>Furthermore, fields are implicitly joined by AND statements.</p>
+</div>
+<div id="field-types" class="section level1">
+<h1>Field Types</h1>
+</div>
+<div id="field-names" class="section level1">
+<h1>Field Names</h1>
+</div>
+<div id="queries-by-type" class="section level1">
+<h1>Queries by Type</h1>
+</div>
+<div id="examples" class="section level1">
+<h1>Examples</h1>
+</div>
 
 
 
