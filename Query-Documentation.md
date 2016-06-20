@@ -35,11 +35,118 @@ Furthermore, fields are implicitly joined by AND statements. We can explicitly j
 
 There are several different fields one can query. Each field has a type, and each type accepts a certaint kind of input. We document these in turn below.
 
+Query Fields
+============
+
+`alltext`
+---------
+
+-   **Field type:** [Full text](#full-text)
+-   **Description:** This field takes two kinds of text queries. Without quotes, the query searches a stemmed and lemmatized dictionary of all of the text associated with a bill. It then scores each bill and returns the bills that have the best score. This allows people to use many keywords to search across documents. If the query is wrapped in quotes, then the query searches for a case-insensitve exact match for the phrase in any text field. Furthermore, it does not care whether the phrase is surrounded by whitespace, end of beginning of lines, or other text; it simply looks for that sequence of characters anywhere in the text fields. The current fields in the data that are included in this search are `description`, `shortdescription`, and `codes`.
+-   **Examples:** `alltext:iraq war`, `alltext:"iraq war"`, `alltext:estate death sales tax`
+
+`description`
+-------------
+
+-   Field type: [Flex String](#flex-string)
+
+`shortdescription`
+------------------
+
+-   Field type: [Flex String](#flex-string)
+
+`codes`
+-------
+
+-   Field type: [Codes](#codes)
+
+`code.Clausen`
+--------------
+
+-   Field type: [String](#string)
+
+`code.Peltzman`
+---------------
+
+-   Field type: [String](#string)
+
+`code.Issue`
+------------
+
+-   Field type: [String](#string)
+
+`bill`
+------
+
+-   Field type: [String](#string)
+
+`congress`
+----------
+
+-   Field type: [Integer](#integer)
+
+`yea`
+-----
+
+-   Field type: [Integer](#integer)
+
+`nay`
+-----
+
+-   Field type: [Integer](#integer)
+
+`support`
+---------
+
+-   Field type: [Integer](#integer)
+
+`chamber`
+---------
+
+-   Field type: [Chamber](#chamber)
+
+`voter`
+-------
+
+-   Field type: [Voter](#voter)
+
 Field Types
 ===========
 
-Field Names
-===========
+Full Text
+---------
+
+-   **Corresponding fields:** [`alltext`](#alltext)
+
+Flex String
+-----------
+
+-   **Corresponding fields:** [`description`](#description), [`shortdescription`](#shortdescription)
+
+String
+------
+
+-   **Corresponding fields:** [`code.Clausen`](#code.clausen), [`code.Peltzman`](#code.peltzman), [`code.Issue`](#code.issue), [`bill`](#bill)
+
+Integer
+-------
+
+-   **Corresponding fields:** [`congress`](#congress), [`yea`](#yea), [`nay`](#nay), [`support`](#support)
+
+Chamber
+-------
+
+-   **Corresponding fields:** [`chamber`](#chamber)
+
+Voter
+-----
+
+-   **Corresponding fields:** [`voter`](#voter)
+
+Codes
+-----
+
+-   **Corresponding fields:** [`codes`](#codes)
 
 Queries by Type
 ===============
