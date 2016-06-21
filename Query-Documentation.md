@@ -49,66 +49,92 @@ Query Fields
 -------------
 
 -   Field type: [Flex String](#flex-string)
+-   **Description:** This field contains the most text for many of the bills. Although not drawn from a uniform source (mostly Congressional Quarterly), often the best place besides `alltext` to find many key words about a bill.
+-   **Examples:** `description:"affordable care act"`, `description:dont ask dont tell`
 
 `shortdescription`
 ------------------
 
 -   Field type: [Flex String](#flex-string)
+-   **Description:** A shorter version of `description`. Not normally the best to search because it can be less informative. However, it can sometimes be easier to read this field in the returned data
+-   **Examples:** `shortdescription:"slavery"`, `shortdescription:"hate crimes"`, `shortdescription:slavery emancipation abolish`
 
 `codes`
 -------
 
 -   Field type: [Codes](#codes)
+-   **Description:** This field contains the three types of codes listed below: Clausen, Peltzman, and Specific Issue codes. These are categories that can be searched to return a specific kind of roll call. This field allows you to simultaneously search over all three fields. Details about these codes can be found [here](http://voteview.polisci.ucla.edu/static/data/codes.txt). Furthermore, Poole and Rosenthal's 2007 book, Ideology and Congress details the construction of these codes and uses them in several analyses.
+-   **Examples:** `codes:defense`, `codes:Regulation OR codes:domestic`
 
 `code.Clausen`
 --------------
 
 -   Field type: [String](#string)
+-   **Description:** The Clausen codes are derived from the five categories described by Aage Clausen in his 1973 book "How Congressmen Decide: A Policy Focus" (in addition to a miscellaneous category added by Poole and Rosenthal). Roll calls may have one or two Clausen codes.Details about these codes can be found [here](http://voteview.polisci.ucla.edu/static/data/codes.txt).
+-   **Examples:** `code.Clausen:Civil Liberties`, `code.Clausen:civil liberties or code.Clausen:defense`
 
 `code.Peltzman`
 ---------------
 
 -   Field type: [String](#string)
+-   **Description:** The Peltzman codes are derived from categories described in [Peltzman (1984)](http://dx.doi.org/10.1086/467062). Roll calls may have one or two Peltzman codes. Details about these codes can be found [here](http://voteview.polisci.ucla.edu/static/data/codes.txt).
+-   **Examples:** `code.Peltzman:Defense Policy`, `code.Peltzman:foreign OR code.Peltzman:defense`
 
 `code.Issue`
 ------------
 
 -   Field type: [String](#string)
+-   **Description:** The specific issue codes were built and presented in Poole and Rosenthal's 2007 book, Ideology and Congress. A full list of these codes can be found [here](http://voteview.polisci.ucla.edu/static/data/codes.txt).
+-   **Examples:** `code.Issue:Regulation`, `code.Issue:Union Regulation/Davis-Bacon/Situs Picketing`
 
 `bill`
 ------
 
 -   Field type: [String](#string)
+-   **Description:**
+-   **Examples:**
 
 `congress`
 ----------
 
 -   Field type: [Integer](#integer)
+-   **Description:**
+-   **Examples:**
 
 `yea`
 -----
 
 -   Field type: [Integer](#integer)
+-   **Description:**
+-   **Examples:**
 
 `nay`
 -----
 
 -   Field type: [Integer](#integer)
+-   **Description:**
+-   **Examples:**
 
 `support`
 ---------
 
 -   Field type: [Integer](#integer)
+-   **Description:**
+-   **Examples:**
 
 `chamber`
 ---------
 
 -   Field type: [Chamber](#chamber)
+-   **Description:**
+-   **Examples:**
 
 `voter`
 -------
 
 -   Field type: [Voter](#voter)
+-   **Description:**
+-   **Examples:**
 
 Field Types
 ===========
