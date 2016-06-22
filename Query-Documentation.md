@@ -19,7 +19,7 @@ will search for all bills that have a high score for "iraq" and "war" in the ful
 
 `iraq war congress:110`
 
-Note, you cannot place alltext queries without the `alltext` field name unless the are the first words in the query. Therefore
+Note, you cannot place alltext queries without the `alltext` field name unless they are the first words in the query. Therefore
 
 `congress:110 iraq war`
 
@@ -27,13 +27,19 @@ would NOT work as the query parser would try to search for the "iraq war" congre
 
 `congress:110 alltext:iraq war`
 
-will work just fine.
+will work just fine. Please also note that if you put an exact search as the only query, then it will only search over the description field as doing a regular expression search over all text fields can be quite slow. Therefore,
+
+`"iraq war"`
+
+is identical to
+
+`description:"iraq war"`
 
 Furthermore, fields are implicitly joined by AND statements. We can explicitly join fields by AND and OR statements. For example, if we wanted bills on Iraq in the 110th Congress or the 111th session of the House, we could use the following:
 
 `alltext:iraq (congress:110 OR (congress:111 AND chamber:House))`
 
-There are several different fields one can query. Each field has a type, and each type accepts a certaint kind of input. We document these in turn below.
+Lastly, anything contained in square brackets is passed literally through the parser. There are several different fields one can query. Each field has a type, and each type accepts a certaint kind of input. We document these in turn below.
 
 Query Fields
 ============
@@ -91,50 +97,50 @@ Query Fields
 ------
 
 -   Field type: [String](#string)
--   **Description:**
--   **Examples:**
+-   **Description:** Bill names such as "H.R. 3590". This field is incomplete but may be useful for finding a precise roll call in later congresses.
+-   **Examples:** `bill:H.R. 3590`, `bill:3590`
 
 `congress`
 ----------
 
 -   Field type: [Integer](#integer)
--   **Description:**
--   **Examples:**
+-   **Description:** This field is the session of congress the roll call was held in.
+-   **Examples:** `congress:110`, `congress:100 104 106 90`, `congress:[90 to 94]`
 
 `yea`
 -----
 
 -   Field type: [Integer](#integer)
--   **Description:**
--   **Examples:**
+-   **Description:** This field is the number of yea votes on a roll call. May be useful to find an exact bill that you know the yea count for.
+-   **Examples:** `yea:30`, `yea:30 31 35`, `yea:[10 to 90] congress:112 chamber:Senate`
 
 `nay`
 -----
 
 -   Field type: [Integer](#integer)
--   **Description:**
--   **Examples:**
+-   **Description:** This field is the number of nay votes on a roll call. May be useful to find an exact bill that you know the nay count for.
+-   **Examples:** `nay:30`, `nay:30 31 35`, `(nay:[0 to 9] OR nay:[91 to 100]) congress:112 chamber:Senate`
 
 `support`
 ---------
 
 -   Field type: [Integer](#integer)
--   **Description:**
--   **Examples:**
+-   **Description:** This field is the percentage of total yea and nay votes that were yea for a rollcall. Precisely, \(support = yea / (yea + nay)\).
+-   **Examples:** `support:[15 to 85]`
 
 `chamber`
 ---------
 
 -   Field type: [Chamber](#chamber)
--   **Description:**
--   **Examples:**
+-   **Description:** This field denotes whether the vote was in the House of Representatives or in the Senate.
+-   **Examples:** `chamber:House congress:110`, `chamber:Senate congress:10`
 
 `voter`
 -------
 
 -   Field type: [Voter](#voter)
--   **Description:**
--   **Examples:**
+-   **Description:** This field contains the full list of voters who voted on a bill. The ID used is the internal member ID we have assigned to each unique legislator-congress-party. These numbers will be made available through a member API that is forthcoming. Warning, this can be quite slow for now.
+-   **Examples:** `voter:MS09819035`
 
 Field Types
 ===========
