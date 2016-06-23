@@ -21,7 +21,11 @@ Everything following a field name and a colon will be passed as an argument for 
 
 `alltext:iraq war congress:110`
 
-will search for all bills that have a high score for "iraq" and "war" in the full text index and are in the 110th session of Congress. It is also possible to just put text at the beginning of a query. Any word that precedes the first field name will be passed to the full text index. Therefore the above example is identical to:
+will search for all bills that have a high score for "iraq" and "war" in the full text index and are in the 110th session of Congress.  There are several different fields one can query. Each field has a type, and each type accepts a certaint kind of input. We document the [different fields](#query-fields) and [different types](#field-types) below. Each field has some useful examples to get you started.
+
+## Do I always need to use a field name?
+
+No. It is possible to just put text at the beginning of a query. Any word that precedes the first field name will be passed to the full text index. Therefore the above example is identical to:
 
 `iraq war congress:110`
 
@@ -41,11 +45,15 @@ is identical to
 
 `description:"iraq war"`
 
-Furthermore, fields are implicitly joined by AND statements. We can explicitly join fields by AND and OR statements. For example, if we wanted bills on Iraq in the 110th Congress or the 111th session of the House, we could use the following:
+In the end, it is usually best to use field names if you want to make sure your search is the right one.
+
+## How are the different fields joined together?
+
+Fields are implicitly joined by AND statements. We can explicitly join fields by AND and OR statements. For example, if we wanted bills on Iraq in the 110th Congress or the 111th session of the House, we could use the following:
 
 `alltext:iraq (congress:110 OR (congress:111 AND chamber:House))`
 
-Lastly, anything contained in square brackets is passed literally through the parser. There are several different fields one can query. Each field has a type, and each type accepts a certaint kind of input. We document these in turn below.
+Lastly, anything contained in square brackets is passed literally through the parser.
 
 # Query Fields
 
